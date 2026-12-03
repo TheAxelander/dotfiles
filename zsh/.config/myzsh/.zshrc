@@ -17,6 +17,7 @@ source $ZSH/oh-my-zsh.sh
 alias exa="eza -la --group-directories-first --icons auto"
 alias batp="bat --plain"
 alias rsynca="rsync -ah --info=progress2"
+alias systui="systemctl-tui"
 alias zed="zeditor"
 
 # zoxide config
@@ -54,4 +55,4 @@ enable-fzf-tab
 
 # navi config
 # Installing navi shell widget
-eval "$(navi widget zsh)"
+#eval "$(navi widget zsh)"
