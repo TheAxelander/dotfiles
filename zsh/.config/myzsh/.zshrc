@@ -53,6 +53,9 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 # Run enable-fzf-tab
 enable-fzf-tab
 
-# navi config
-# Installing navi shell widget
-#eval "$(navi widget zsh)"
+# ezlo & navi config
+export EZLO_CONFIG_DIR=$HOME/.config/ezlo
+# ezlo picker on Ctrl-X Ctrl-G (prevent overwrite navi picker)
+zstyle ':ezlo:keys' pick '^X^G'
+eval "$(ezlo init zsh)"
+eval "$(navi widget zsh)"
