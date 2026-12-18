@@ -1,5 +1,9 @@
 #!/bin/bash
 
+pre_ezlo() {
+  mkdir -p $HOME/.config/ezlo
+}
+
 pre_fastfetch() {
   mkdir -p $HOME/.config/fastfetch
 }
@@ -46,16 +50,17 @@ if [ "$#" -gt 0 ]; then
 else
   cmd=(whiptail --separate-output --title "Stow config" --checklist "Select configs to apply:" 20 78 7)
   options=(
-    1 "fastfetch" off
-    2 "Git" off
-    3 "GPG" off
-    4 "kitty" off
-    5 "micro" off
-    6 "noctalia" off
-    7 "SSH" off
-    8 "tmux" off
-    9 "zed" off
-    10 "zsh" off
+    1 "ezlo" off
+    2 "fastfetch" off
+    3 "Git" off
+    4 "GPG" off
+    5 "kitty" off
+    6 "micro" off
+    7 "noctalia" off
+    8 "SSH" off
+    9 "tmux" off
+    10 "zed" off
+    11 "zsh" off
   )
 
   selections=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
@@ -64,16 +69,17 @@ fi
 
 for selection in $selections; do
     case $selection in
-        1) pre_fastfetch && stow fastfetch ;;
-        2) stow git ;;
-        3) pre_gpg && stow gpg ;;
-        4) pre_kitty && stow kitty ;;
-        5) pre_micro && stow micro ;;
-        6) pre_noctalia && stow noctalia ;;
-        7) pre_ssh && stow ssh ;;
-        8) stow tmux ;;
-        9) pre_zed && stow zed ;;
-        10) pre_zsh && stow zsh ;;
+        1) pre_ezlo && stow ezlo ;;
+        2) pre_fastfetch && stow fastfetch ;;
+        3) stow git ;;
+        4) pre_gpg && stow gpg ;;
+        5) pre_kitty && stow kitty ;;
+        6) pre_micro && stow micro ;;
+        7) pre_noctalia && stow noctalia ;;
+        8) pre_ssh && stow ssh ;;
+        9) stow tmux ;;
+        10) pre_zed && stow zed ;;
+        11) pre_zsh && stow zsh ;;
         *) echo "Invalid selection: $selection" ;;
     esac
 done

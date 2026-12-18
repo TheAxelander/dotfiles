@@ -1,0 +1,22 @@
+[complete.dropdown]
+rows = 10                      # visible rows ($EZLO_MAX_ROWS overrides; capped to the terminal)
+history_rows = 5               # history lines mixed into spec suggestions (0 disables)
+
+[preview]
+# Security: don't run spec preview commands while typing.
+# In ezlo 0.2.0, text inside single quotes can escape the quoting, so typing or
+# pasting e.g. `git push --delete='$(cmd)'` runs `cmd` before pressing Enter.
+# Cost: no git previews (e.g. "pushes 3 commits"). The rm/mv/cp previews and
+# risky-command warnings still work.
+# Remove once the quoting in specs/git.ezlo is fixed.
+dry_run = false
+
+[sources]
+# Security: "native" (zsh's own completion) is left out on purpose.
+# In ezlo 0.2.0, the current folder's path is typed unchecked into a background
+# zsh, so a folder name containing carriage returns can run commands.
+# Cost: no as-you-type suggestions for commands without an ezlo spec. Tab
+# completion still works.
+# Default: ["user", "bundled", "native", "generated"]
+# Restore once the path is checked in src/shell/zsh/native.rs.
+enabled = ["user", "bundled", "generated"]
