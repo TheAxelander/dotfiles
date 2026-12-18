@@ -1,0 +1,38 @@
+# Packages offered by dotfiles-tui (https://github.com/TheAxelander/dotfiles-tui).
+# The name of a package is the name of its folder in this repo.
+packages:
+  ezlo:
+    description: ezlo shell completion
+  fastfetch:
+    description: fastfetch system info
+  git:
+    description: Git config
+    os: linux
+  git-macos:
+    description: Git config for macOS
+    os: macos
+  gpg:
+    description: GnuPG and agent
+    os: linux
+    private_dirs: [.gnupg]
+  gpg-macos:
+    description: GnuPG and agent for macOS
+    os: macos
+    private_dirs: [.gnupg]
+  kitty:
+    description: kitty terminal
+  micro:
+    description: micro editor
+  ssh:
+    description: SSH hosts
+    private_dirs: [.ssh]
+  tmux:
+    description: tmux config
+  zed:
+    description: Zed editor
+  zsh:
+    description: zsh config
+    files:
+      - path: .zshrc
+        content: |
+          source "$HOME/.config/myzsh/.zshrc"
